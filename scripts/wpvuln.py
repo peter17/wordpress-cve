@@ -8,11 +8,14 @@ The least recently checked keys are refreshed first.
 Cache: the core vulnerabilities returned for each version are aggregated under
 the single key "core/wordpress" (deduplicated by id). Cache records are slim:
     {"name": "Plugin P", "vulns": [{"id", "title", "cves", "date", "range",
-                                    "unfixed", "closed"}]}
-(empty fields are omitted).
+                                    "unfixed", "closed", "wf_ids", "wf_titles"}]}
+(empty fields are omitted). `wf_ids` / `wf_titles` describe the Wordfence sources of a
+vulnerability; they let build.py merge it with the matching Wordfence record when there
+is no CVE to join on.
 """
 import datetime as dt
 import gzip
+import html
 import json
 import os
 import re
@@ -26,10 +29,11 @@ from ranges import mk_range
 
 BASE = "https://www.wpvulnerability.net"
 CORE_VERSIONS_URL = "https://api.wordpress.org/core/stable-check/1.0/"
-# TODO: replace OWNER/REPO with your repository URL (politely identifies this client)
-UA = "wp-cve-mapping (+https://github.com/OWNER/REPO)"
+# Politely identifies this client to the (volunteer-run) API
+UA = "wp-cve-mapping (+https://github.com/peter17/wordpress-cve)"
 INCLUSIVE = {"ge", "gte", "le", "lte", "eq", ">=", "<=", "="}
 VERSION_RE = re.compile(r"^\d+\.\d+(\.\d+)?$")   # excludes beta/RC (invalid format on the API side)
+WF_ID_RE = re.compile(r"wordfence\.com/threat-intel/vulnerabilities/id/([0-9a-f-]{36})", re.I)
 
 
 def load(path):
@@ -91,6 +95,7 @@ def normalize(payload):
     for v in data.get("vulnerability") or []:
         op = v.get("operator") or {}
         srcs = v.get("source") or []
+        wf = [s for s in srcs if "wordfence.com" in (s.get("link") or "")]
         rec = {
             "id": v.get("uuid"),
             "title": v.get("name"),
@@ -102,6 +107,9 @@ def normalize(payload):
                       if op else None),
             "unfixed": _flag(op.get("unfixed")),
             "closed": _flag(op.get("closed")),
+            "wf_ids": sorted({m.group(1).lower() for s in wf
+                              for m in [WF_ID_RE.search(s["link"])] if m}),
+            "wf_titles": sorted({html.unescape(s["name"]).strip() for s in wf if s.get("name")}),
         }
         vulns.append({k: x for k, x in rec.items() if x not in (None, "", [], False)})
     return data.get("name"), vulns
@@ -114,7 +122,7 @@ def _vuln_id(v):
 def refresh(keys, cache, checked, max_per_run=2500, time_budget=1200,
             workers=3, delay=0.4):
     """Update `cache` (content) and `checked` (dates) for the oldest-checked keys."""
-    today = dt.date.today().isoformat()
+    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     todo = sorted(keys, key=lambda k: (checked.get(k, ""), k))[:max_per_run]
     deadline = time.monotonic() + time_budget
     abort = {"v": False}
@@ -151,3 +159,30 @@ def refresh(keys, cache, checked, max_per_run=2500, time_budget=1200,
             ok += 1
     never = len([k for k in keys if k not in checked])
     print(f"WPVulnerability: {ok} keys refreshed, {errors} errors, {never} never checked")
+
+
+def prune(cache, checked, keys, max_ratio=0.1):
+    """Forget keys that are no longer known (slug gone from every source, version removed).
+
+    "core/wordpress" (the core aggregate) is always kept, and core/<version> dates are kept
+    when `keys` has no core version at all (version list unavailable). As a safety net,
+    nothing is removed when more than `max_ratio` of the entries would go: that rather
+    points to an incomplete source than to real removals.
+    """
+    keep_core = not any(k.startswith("core/") for k in keys)
+    stale_cache = [k for k in cache if k != "core/wordpress" and k not in keys]
+    stale_checked = [k for k in checked if k not in keys
+                     and not (keep_core and k.startswith("core/"))]
+    total = len(cache) + len(checked)
+    removed = len(stale_cache) + len(stale_checked)
+    if total and removed > max_ratio * total:
+        print(f"Warning: WPVulnerability prune skipped ({removed} of {total} entries "
+              f"would be removed, above {max_ratio:.0%})")
+        return 0
+    for k in stale_cache:
+        del cache[k]
+    for k in stale_checked:
+        del checked[k]
+    print(f"WPVulnerability: {len(stale_cache)} cache keys and {len(stale_checked)} "
+          f"check dates pruned")
+    return removed

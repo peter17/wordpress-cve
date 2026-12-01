@@ -9,6 +9,10 @@ on:
         description: "Max number of WPVulnerability keys to refresh (default: 2500)"
         required: false
         default: "2500"
+      allow_shrink:
+        description: "Accept a drop of more than 10% in the number of CVEs or slug keys"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -17,76 +21,119 @@ concurrency:
   group: update-mapping
   cancel-in-progress: false
 
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  CACHE_TAG: wpvuln-cache
+  CACHE_ASSET: wpvulnerability-cache.tar.gz
+
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      # Python comes with the runner image; the scripts have no dependencies.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Restore WPVulnerability cache
+        run: |
+          set -euo pipefail
+          mkdir -p data/cache
+          has_asset=false
+          if assets=$(gh release view "$CACHE_TAG" --json assets --jq '.assets[].name' 2>"$RUNNER_TEMP/gh.err"); then
+            grep -qxF "$CACHE_ASSET" <<<"$assets" && has_asset=true
+          elif ! grep -qi "not found" "$RUNNER_TEMP/gh.err"; then
+            cat "$RUNNER_TEMP/gh.err"
+            echo "::error::Cannot read release $CACHE_TAG; stopping rather than starting from a stale cache"
+            exit 1
+          fi
+          if $has_asset; then
+            gh release download "$CACHE_TAG" -p "$CACHE_ASSET" -D "$RUNNER_TEMP"
+            tar -xzf "$RUNNER_TEMP/$CACHE_ASSET" -C data/cache
+            echo "Cache restored from release $CACHE_TAG"
+          else
+            # First run (or migration): last version of data/cache committed to git, if any
+            git fetch --quiet --unshallow origin || true
+            sha=$(git log -1 --format=%H --diff-filter=AM -- data/cache/checked.json)
+            if [ -n "$sha" ]; then
+              git archive "$sha" data/cache | tar -x
+              echo "::notice::Cache restored from git history ($sha)"
+            else
+              echo "::notice::No cache found, starting from an empty cache"
+            fi
+          fi
+          du -sh data/cache
 
       - name: Clone cvelistV5 (shallow)
-        run: git clone --depth 1 https://github.com/CVEProject/cvelistV5.git "$RUNNER_TEMP/cvelistV5"
+        run: git clone --quiet --depth 1 https://github.com/CVEProject/cvelistV5.git "$RUNNER_TEMP/cvelistV5"
 
       - name: Download Wordfence Intelligence feed (v3)
         env:
           WORDFENCE_API_KEY: ${{ secrets.WORDFENCE_API_KEY }}
         run: |
-          test -n "$WORDFENCE_API_KEY" || { echo "Missing WORDFENCE_API_KEY secret"; exit 1; }
+          test -n "$WORDFENCE_API_KEY" || { echo "::error::Missing WORDFENCE_API_KEY secret"; exit 1; }
           curl -fsS --compressed --retry 3 \
             -H "Authorization: Bearer $WORDFENCE_API_KEY" \
             -o "$RUNNER_TEMP/wordfence.json" \
             https://www.wordfence.com/api/intelligence/v3/vulnerabilities/production
 
       - name: Build mapping
+        id: build
         env:
-          WPVULN_MAX_PER_RUN: ${{ github.event.inputs.wpvuln_max_per_run || vars.WPVULN_MAX_PER_RUN || '2500' }}
+          WPVULN_MAX_PER_RUN: ${{ inputs.wpvuln_max_per_run || vars.WPVULN_MAX_PER_RUN || '2500' }}
           WPVULN_TIME_BUDGET: "1500"
-        run: python scripts/build.py "$RUNNER_TEMP/cvelistV5/cves" data "$RUNNER_TEMP/wordfence.json" "$RUNNER_TEMP/dist"
-
-      - name: Publish consolidated files as release assets
-        # Optional convenience: single gzipped JSON files, not stored in git history.
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh release view data-latest >/dev/null 2>&1 || \
-            gh release create data-latest --latest=false \
-              --title "Latest consolidated data" \
-              --notes "Consolidated gzipped JSON files, refreshed daily by the update workflow."
-          gh release upload data-latest "$RUNNER_TEMP"/dist/*.gz --clobber
+          ALLOW_SHRINK: ${{ inputs.allow_shrink && '1' || '0' }}
+        run: python3 scripts/build.py "$RUNNER_TEMP/cvelistV5/cves" data "$RUNNER_TEMP/wordfence.json" "$RUNNER_TEMP/dist"
 
       - name: Commit if changed
         run: |
           set -euo pipefail
-          echo "--- total size of data/ and 10 largest files ---"
-          du -sh data
-          find data -type f -exec du -h {} + | sort -h | tail -10
-          too_big=$(find data -type f -size +95M)
+          echo "--- total size of data/ (without cache) and 10 largest files ---"
+          du -sh --exclude=cache data
+          find data -path data/cache -prune -o -type f -exec du -h {} + | sort -h | tail -10
+          too_big=$(find data -path data/cache -prune -o -type f -size +95M -print)
           if [ -n "$too_big" ]; then
             echo "::error::These files exceed GitHub's 100 MB file limit: $too_big"
             exit 1
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config http.postBuffer 524288000
           git add data
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
           fi
-          git commit -m "chore: update WordPress CVE mapping $(date -u +%F)"
+          git commit --quiet -m "chore: update WordPress CVE mapping $(date -u +%F)"
           for attempt in 1 2 3; do
             if git push origin "HEAD:${GITHUB_REF_NAME}"; then
               exit 0
             fi
             echo "::warning::git push failed (attempt $attempt/3); rebasing and retrying"
             sleep $((attempt * 15))
-            git pull --rebase -X theirs origin "$GITHUB_REF_NAME" || git rebase --abort || true
+            git pull --rebase origin "$GITHUB_REF_NAME" || { git rebase --abort || true; break; }
           done
-          echo "::error::git push failed after 3 attempts (see the messages above)"
+          echo "::error::git push failed (see the messages above)"
           exit 1
+
+      - name: Publish consolidated files as release assets
+        # Only once the data is pushed, so that the release never gets ahead of the repository.
+        # Optional convenience: single gzipped JSON files, not stored in git history.
+        continue-on-error: true
+        run: |
+          scripts/release-asset.sh data-latest "Latest consolidated data" \
+            "Consolidated gzipped JSON files, refreshed daily by the update workflow." \
+            "$RUNNER_TEMP"/dist/*.gz
+
+      - name: Save WPVulnerability cache
+        # Even if the commit failed: the cache only holds API answers, and saving it keeps
+        # the refresh progress of this run.
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          set -euo pipefail
+          tar -czf "$RUNNER_TEMP/$CACHE_ASSET" -C data/cache .
+          scripts/release-asset.sh "$CACHE_TAG" "WPVulnerability cache" \
+            "Internal state of the update workflow (incremental WPVulnerability cache). Not meant for reuse." \
+            "$RUNNER_TEMP/$CACHE_ASSET"

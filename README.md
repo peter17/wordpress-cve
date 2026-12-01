@@ -18,7 +18,7 @@ daily commits only touch the shards that actually changed).
 | `slugs/<type>-<char>.json` | Reverse index `plugin/<slug>` → affected ranges per vulnerability. Sharded by first character of the slug (`plugin-a.json`, `theme-0-9.json`, `core.json`…) |
 | `meta.json` | Copyright notices (each stored **once**), URL templates, source list |
 | `skipped.json` | CVEs that could not be tied to a slug (see limitations) |
-| `cache/` | Incremental WPVulnerability cache (internal state) |
+| `cache/` | Incremental WPVulnerability cache (internal state, **not in git**: stored as the `wpvulnerability-cache.tar.gz` asset of the `wpvuln-cache` release) |
 
 Every file is valid JSON with one top-level entry per line (compact, diff-friendly). A file
 above 90 MB would be written as `<name>.json.gz` instead.
@@ -99,6 +99,9 @@ Ranges are plain strings: `<= 1.2.3`, `< 2.0`, `>= 1.0, < 2.0`, `= 1.5`, or `*` 
 - CVEs whose slug cannot be determined (e.g. CVEs assigned by WPScan without a trac/wordpress.org
   link, or themes distributed outside wordpress.org) are listed in `skipped.json` with
   `reason: "slug not determined"` and, when possible, some `candidates`.
+- A vulnerability without a CVE known to both Wordfence and WPVulnerability is merged into the
+  Wordfence record when WPVulnerability cites it (Wordfence id or title, same slug); otherwise it
+  appears twice in `no-cve/` (Wordfence UUID and `WPV-<id>`).
 - Core vulnerabilities seen only by WPVulnerability, with no CVE and no version range, appear in
   `no-cve/` with no `affected`.
 - The first runs only refresh part of the WPVulnerability cache (2500 keys/day), so that source
@@ -106,15 +109,36 @@ Ranges are plain strings: `<= 1.2.3`, `< 2.0`, `>= 1.0, < 2.0`, `= 1.5`, or `*` 
 
 ## Setup
 
-1. Create the repository and copy these files.
-2. In `scripts/wpvuln.py`, replace `OWNER/REPO` in `UA` with your repository URL.
-3. Create an API key in your Wordfence account (*Integrations* section) and add it as the
+1. Create the repository and copy these files. If you fork it, update `UA` in
+   `scripts/wpvuln.py` with your repository URL.
+2. Create an API key in your Wordfence account (*Integrations* section) and add it as the
    Actions **repository** secret `WORDFENCE_API_KEY` (Settings → Secrets and variables → Actions).
-4. Run the workflow once manually (*Actions → Update WordPress CVE mapping → Run workflow*)
+3. Run the workflow once manually (*Actions → Update WordPress CVE mapping → Run workflow*)
    and check `data/` and `skipped.json`.
 
 Optional variables (Settings → Variables → Actions): `WPVULN_MAX_PER_RUN` (default 2500).
 To disable source 3, set the environment variable `WPVULN_ENABLED=0`.
+
+### Workflow steps
+
+1. Unit tests (`tests/`).
+2. Restore the WPVulnerability cache from the `wpvuln-cache` release (on the very first run,
+   from the last version committed to git, if any; otherwise start empty).
+3. Clone cvelistV5, download the Wordfence feed, run `scripts/build.py`.
+4. Commit and push `data/` (skipped when nothing changed).
+5. Only then, publish the consolidated files to `data-latest`, and save the cache to
+   `wpvuln-cache`. Assets are uploaded as `<name>.new` and renamed, so they are (almost) never
+   missing (`scripts/release-asset.sh`).
+
+**Safety checks.** `build.py` stops without touching `data/` when cvelistV5 yields no WordPress
+CVE, when the Wordfence feed has no usable record, or when the number of CVEs or slug keys drops
+by more than 10% (truncated feed, broken parsing…). If the drop is expected, run the workflow
+manually with *allow_shrink* checked (or `ALLOW_SHRINK=1` locally). Cache entries for slugs that
+no source knows anymore are pruned (only when every source was read, and never more than 10% at
+once).
+
+Action versions are pinned by commit SHA and kept up to date by Dependabot
+(`.github/dependabot.yml`).
 
 ## Troubleshooting
 
@@ -130,8 +154,11 @@ output. Typical failures:
   data; the message names the offending line.
 - `Missing WORDFENCE_API_KEY secret` → the secret must be a *repository* secret (or the job must
   declare `environment:`).
-- The release step is optional (`continue-on-error`); if it fails, check that the workflow has
-  `contents: write` permission.
+- The `data-latest` release step is optional (`continue-on-error`); if it fails, check that the
+  workflow has `contents: write` permission.
+- `suspicious drop (...)` → see *Safety checks* above.
+- `Cannot read release wpvuln-cache` → GitHub API error; the run stops rather than starting from
+  a stale cache. Re-run it later.
 
 ## Running locally
 
@@ -143,7 +170,15 @@ python scripts/build.py /tmp/cvelistV5/cves data /tmp/wordfence.json /tmp/dist
 ```
 
 Arguments: `<cvelistV5/cves> <out_dir> [wordfence.json | -] [dist_dir]`.
-Python 3.9+ is enough; there are no external dependencies.
+Python 3.9+ is enough; there are no external dependencies. Locally, the cache lives in
+`data/cache/` (ignored by git); to start from the workflow's cache:
+
+```bash
+gh release download wpvuln-cache -p wpvulnerability-cache.tar.gz -D /tmp
+mkdir -p data/cache && tar -xzf /tmp/wpvulnerability-cache.tar.gz -C data/cache
+```
+
+Tests: `python3 -m unittest discover -s tests` (also run by `.github/workflows/test.yml`).
 
 ## Attribution and licenses
 

@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# WPVulnerability cache: stored as an asset of the "wpvuln-cache" release, not in git
+data/cache/

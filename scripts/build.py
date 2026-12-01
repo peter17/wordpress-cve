@@ -26,6 +26,7 @@ Usage: build.py <cvelistV5/cves> <out_dir> [wordfence.json|-] [dist_dir]
 """
 import gzip
 import hashlib
+import html
 import json
 import os
 import re
@@ -61,6 +62,10 @@ WORDFENCE_RECORD_URL = "https://www.wordfence.com/threat-intel/vulnerabilities/i
 
 # GitHub rejects files > 100 MB (and warns > 50 MB). Above this size, write .json.gz instead.
 GZ_THRESHOLD = 90 * 1024 * 1024
+
+# Refuse to overwrite the data when the number of CVEs or slug keys drops by more than this
+# (truncated feed, broken parsing...). Override with ALLOW_SHRINK=1.
+MAX_SHRINK = 0.10
 
 LEGACY_FILES = [f"{n}{ext}" for n in ("cve-to-packages", "slug-to-cves", "no-cve",
                                       "wpvulnerability-cache", "wpvulnerability-checked")
@@ -257,7 +262,29 @@ def read_wordfence(path, cve_map, no_cve, copyrights):
 # --------------------------------------------------------------------------- #
 # Source 3: WPVulnerability
 # --------------------------------------------------------------------------- #
+def norm_title(t):
+    return re.sub(r"\s+", " ", html.unescape(t or "")).strip().lower()
+
+
+def wordfence_match(key, v, wf_ids, wf_titles):
+    """Id of the Wordfence record (without CVE) describing the same vulnerability, if any."""
+    for i in v.get("wf_ids", []):
+        if i in wf_ids:
+            return i
+    for t in v.get("wf_titles", []):
+        vid = wf_titles.get((key, norm_title(t)))
+        if vid:
+            return vid
+    return None
+
+
 def merge_wpvuln(cache, cve_map, no_cve):
+    # Vulnerabilities without a CVE that Wordfence also knows are merged into the Wordfence
+    # record (matched on the Wordfence id or title cited by WPVulnerability) instead of being
+    # duplicated as WPV-<id>.
+    wf_ids = {vid for vid, e in no_cve.items() if e["wordfence_id"]}
+    wf_titles = {(pkey, norm_title(no_cve[vid]["title"])): vid
+                 for vid in sorted(wf_ids) for pkey in no_cve[vid]["packages"]}
     n = 0
     for key, c in cache.items():
         ptype, slug = key.split("/", 1)
@@ -266,6 +293,8 @@ def merge_wpvuln(cache, cve_map, no_cve):
             for cve_id in (v.get("cves") or [None]):
                 if cve_id:
                     entry = cve_map.setdefault(cve_id, new_entry())
+                elif (wf := wordfence_match(key, v, wf_ids, wf_titles)):
+                    entry = no_cve[wf]
                 else:
                     entry = no_cve.setdefault(f"WPV-{v.get('id') or v.get('title')}", new_entry())
                 entry["title"] = entry["title"] or v.get("title") or ""
@@ -417,11 +446,43 @@ def write_shards(directory, items, shard_fn, prefix=""):
     return len(groups)
 
 
+def count_entries(directory):
+    """Number of top-level entries in the shards of `directory` (one entry per line)."""
+    n = 0
+    for fn in _json_files(directory):
+        path = os.path.join(directory, fn)
+        if os.path.exists(path):
+            f = open(path, encoding="utf-8")
+        else:
+            f = gzip.open(path + ".gz", "rt", encoding="utf-8")
+        with f:
+            n += sum(1 for line in f if line.startswith('"'))
+    return n
+
+
+def check_shrink(out_dir, counts):
+    """Abort before writing anything if a count dropped by more than MAX_SHRINK."""
+    if os.environ.get("ALLOW_SHRINK") == "1":
+        return
+    errors = []
+    for sub, new in counts.items():
+        old = count_entries(os.path.join(out_dir, sub))
+        if old and new < old * (1 - MAX_SHRINK):
+            errors.append(f"{sub}: {old} -> {new}")
+    if errors:
+        sys.exit(f"Error: suspicious drop ({'; '.join(errors)}), data left unchanged. "
+                 f"Set ALLOW_SHRINK=1 to accept it.")
+
+
 def main(cves_dir, out_dir, wf_path=None, dist_dir=None):
     os.makedirs(out_dir, exist_ok=True)
     cve_map, no_cve, skipped, copyrights = {}, {}, [], {}
     read_cvelist(cves_dir, cve_map, skipped)
+    if not cve_map:
+        sys.exit(f"Error: no WordPress CVE found in {cves_dir}")
     n_wf = read_wordfence(wf_path, cve_map, no_cve, copyrights) if wf_path else 0
+    if wf_path and not n_wf:
+        sys.exit(f"Error: no usable record in the Wordfence feed {wf_path}")
 
     # Source 3: incremental cache (already-known slugs + core versions)
     cache_dir = os.path.join(out_dir, "cache")
@@ -435,6 +496,8 @@ def main(cves_dir, out_dir, wf_path=None, dist_dir=None):
         wpvuln.refresh(keys, cache, checked,
                        max_per_run=int(os.environ.get("WPVULN_MAX_PER_RUN", 2500)),
                        time_budget=int(os.environ.get("WPVULN_TIME_BUDGET", 1200)))
+        if n_wf:    # prune only when every source was read (otherwise keys are incomplete)
+            wpvuln.prune(cache, checked, keys)
         write_shards(cache_dir, cache, shard_slug, prefix="wpvulnerability-")
         dump(checked, os.path.join(cache_dir, "checked.json"))
     n_wpv = merge_wpvuln(cache, cve_map, no_cve)
@@ -442,6 +505,7 @@ def main(cves_dir, out_dir, wf_path=None, dist_dir=None):
     cve_out = {cid: export_record(e) for cid, e in sorted(cve_map.items())}
     no_cve_out = {vid: export_record(e) for vid, e in sorted(no_cve.items())}
     slug_idx = build_slug_index(cve_map, no_cve)
+    check_shrink(out_dir, {"cve": len(cve_out), "slugs": len(slug_idx)})
     meta = {
         "schema": 2,
         "copyrights": dict(sorted(copyrights.items())),
