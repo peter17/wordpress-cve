@@ -1,6 +1,6 @@
 {
 "theme/GamesTheme":{"name":"GamesTheme","vulns":[{"affected":["<= 1.0.4"],"closed":true,"id":"CVE-2015-9483","unfixed":true},{"affected":["<= 1.0.3","<= 1.0.4"],"by_source":{"wordfence":["<= 1.0.3"],"wpvulnerability":["<= 1.0.4"]},"closed":true,"id":"CVE-2015-9490","unfixed":true}]},
-"theme/Grimag":{"name":"Grimag","vulns":[{"affected":["<= 1.1.0"],"fixed":["1.1.1"],"id":"7d81bc83-9e36-4fe9-8274-c65d17905f6e","published":"2014-06-02"},{"affected":["< 1.1.1"],"id":"WPV-02015bfb39822271b5912763163d64621afb2ddbef30895c22fb5a71afcac97f","published":"2014-06-02"},{"affected":["< 1.1.1"],"closed":true,"id":"WPV-b5e48d5521d3cf19b5f6011029c7cdde82c8406920060315106d84a3c61820af","published":"2014-06-02"}]},
+"theme/Grimag":{"name":"Grimag","vulns":[{"affected":["< 1.1.1","<= 1.1.0"],"by_source":{"wordfence":["<= 1.1.0"],"wpvulnerability":["< 1.1.1"]},"closed":true,"fixed":["1.1.1"],"id":"7d81bc83-9e36-4fe9-8274-c65d17905f6e","published":"2014-06-02"},{"affected":["< 1.1.1"],"id":"WPV-02015bfb39822271b5912763163d64621afb2ddbef30895c22fb5a71afcac97f","published":"2014-06-02"}]},
 "theme/g5plus-april":{"name":"APRIL - Fashion WooCommerce WordPress Theme","vulns":[{"affected":["<= 6.8"],"id":"CVE-2026-39714","unfixed":true}]},
 "theme/gable":{"name":"Gable - Structure & Building Franework WordPress Theme","vulns":[{"affected":["<= 1.5"],"id":"CVE-2025-69395","unfixed":true}]},
 "theme/gaea":{"name":"Gaea - Environmental WordPress Theme","vulns":[{"affected":["< 3.8"],"fixed":["3.8"],"id":"CVE-2026-32518"}]},
