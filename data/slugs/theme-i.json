@@ -50,7 +50,7 @@
 "theme/it-residence":{"name":"IT Residence","vulns":[{"affected":["<= 3.2.1"],"id":"CVE-2026-74014","unfixed":true}]},
 "theme/itactics":{"name":"ITactics","vulns":[{"affected":["<= 1.0"],"id":"CVE-2025-69176","unfixed":true}]},
 "theme/ithemes-mobile":{"name":"Mobile","vulns":[{"affected":["< 1.2.8"],"fixed":["1.2.8"],"id":"CVE-2015-9376"}]},
-"theme/ithemes2":{"name":"iThemes2","vulns":[{"affected":["< 1.4.3"],"fixed":["1.4.3"],"id":"878420ce-3a39-494d-9169-44220b2c3307","published":"2013-11-13"},{"affected":["< 1.4.3"],"id":"WPV-3f6c88b912cef80104d2155edd868d85bd6bb2758a7acb8f4ef9f04cce509bb6","published":"2023-08-01"},{"affected":["< 1.4.3"],"closed":true,"id":"WPV-b571d6071759b1064302497cb768e8b8f93bc39815dfc51b2667835965ef84e1","published":"2013-11-13"}]},
+"theme/ithemes2":{"name":"iThemes2","vulns":[{"affected":["< 1.4.3"],"closed":true,"fixed":["1.4.3"],"id":"878420ce-3a39-494d-9169-44220b2c3307","published":"2013-11-13"},{"affected":["< 1.4.3"],"id":"WPV-3f6c88b912cef80104d2155edd868d85bd6bb2758a7acb8f4ef9f04cce509bb6","published":"2023-08-01"}]},
 "theme/itok":{"name":"ITok - ICO and Cryptocurrency WordPress Theme","vulns":[{"affected":["< 1.1.43.1","<= 1.1.42"],"by_source":{"wordfence":["<= 1.1.42"],"wpvulnerability":["< 1.1.43.1"]},"fixed":["1.1.43.1"],"id":"CVE-2025-62014"}]},
 "theme/itsulu":{"name":"ITSulu - Technology & IT Solutions WordPress Theme","vulns":[{"affected":["< 1.5.0","<= 1.4.0"],"by_source":{"wordfence":["<= 1.4.0"],"wpvulnerability":["< 1.5.0"]},"fixed":["1.5.0"],"id":"CVE-2025-48290"}]},
 "theme/ivy-school":{"name":"IvyPrep - Education & School WordPress Theme","vulns":[{"affected":["< 1.6.1","<= 1.6.0"],"by_source":{"wordfence":["<= 1.6.0"],"wpvulnerability":["< 1.6.1"]},"fixed":["1.6.1"],"id":"CVE-2025-39470"}]}

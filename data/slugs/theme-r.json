@@ -90,6 +90,7 @@
 "theme/rozario":{"name":"Rozario - Restaurant & Food WordPress Theme","vulns":[{"affected":["<= 1.4"],"id":"CVE-2025-31065","unfixed":true},{"affected":["<= 1.4"],"id":"CVE-2025-31927","unfixed":true}]},
 "theme/rozy":{"name":"Rozy - Flower Shop WooCommerce WordPress Theme (4+ Indexes + Mobile Layouts Ready)","vulns":[{"affected":["<= 1.2.25"],"id":"CVE-2025-12549","unfixed":true}]},
 "theme/rt_refraction_wp":{"name":"rt_refraction_wp","vulns":[{"affected":["<= 1.3"],"id":"7887e0a6-53bf-49c7-a7a6-7c65cec28cae","published":"2014-09-27","unfixed":true},{"affected":["< 100"],"id":"WPV-759bef321854ecd02626cbec4e5dafd403928fc33a67fb54d34faa7898872aca","unfixed":true}]},
+"theme/rufous":{"name":"Rufous","vulns":[{"affected":["< 1.0.92"],"fixed":["1.0.92"],"id":"CVE-2026-137892"}]},
 "theme/ruizarch":{"name":"Ruizarch - Architecture WordPress Theme","vulns":[{"affected":["< 1.2.0","<= 1.1.0"],"by_source":{"wordfence":["<= 1.1.0"],"wpvulnerability":["< 1.2.0"]},"fixed":["1.2.0"],"id":"CVE-2025-48290"}]},
 "theme/run-gran":{"name":"Run Gran","vulns":[{"affected":["<= 2.0"],"id":"CVE-2026-28086","unfixed":true}]},
 "theme/ruza":{"name":"Ruza - Beauty Cosmetics Shop WordPress Theme","vulns":[{"affected":["< 1.0.8","<= 1.0.7"],"by_source":{"wordfence":["<= 1.0.7"],"wpvulnerability":["< 1.0.8"]},"fixed":["1.0.8"],"id":"CVE-2025-49255"}]}

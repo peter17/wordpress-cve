@@ -21,7 +21,7 @@
 "theme/verdure":{"name":"Verdure - Organic Tea Shop WordPress Theme","vulns":[{"affected":["<= 1.6"],"id":"CVE-2026-22429","unfixed":true},{"affected":["<= 1.6"],"id":"CVE-2026-22430","unfixed":true}]},
 "theme/vernissage":{"name":"Vernissage","vulns":[{"affected":["< 1.3"],"id":"CVE-2015-9474"},{"affected":["< 1.3","<= 1.2.9"],"by_source":{"wordfence":["<= 1.2.9"],"wpvulnerability":["< 1.3"]},"fixed":["1.3"],"id":"CVE-2015-9477"},{"affected":["< 1.2.9"],"id":"WPV-96479eacb52092b96f7f49b808337e9cb23086acefe6f7d1fabdef068372b0f5","published":"2015-06-26"}]},
 "theme/verse":{"name":"Verse - Music, Radio & Concert WordPress Theme","vulns":[{"affected":["<= 1.7.0"],"id":"CVE-2026-28128","unfixed":true}]},
-"theme/vertice":{"name":"Vertice","vulns":[{"affected":["< 1.0.11","<= 1.0.7"],"by_source":{"cvelistV5":["<= 1.0.7"],"wordfence":["<= 1.0.7"],"wpvulnerability":["< 1.0.11"]},"fixed":["1.0.11"],"id":"CVE-2024-33686"}]},
+"theme/vertice":{"name":"Vertice","vulns":[{"affected":["< 1.0.11","<= 1.0.7"],"by_source":{"cvelistV5":["<= 1.0.7"],"wordfence":["<= 1.0.7"],"wpvulnerability":["< 1.0.11"]},"fixed":["1.0.11"],"id":"CVE-2024-33686"},{"affected":["< 1.0.111"],"fixed":["1.0.111"],"id":"CVE-2026-137890"}]},
 "theme/veto":{"name":"Veto - Politics, Campaign & Candidate WordPress Theme","vulns":[{"affected":["<= 1.6.0"],"id":"CVE-2026-93927","unfixed":true}]},
 "theme/vex":{"name":"Vex","vulns":[{"affected":["< 1.2.9"],"fixed":["1.2.9"],"id":"CVE-2026-25360"}]},
 "theme/viable-blog":{"name":"Viable Blog","vulns":[{"affected":["<= 1.1.4"],"id":"CVE-2023-27419","unfixed":true}]},
