@@ -1,5 +1,5 @@
 {
-"theme/page-builder-framework":{"name":"Page Builder Framework","vulns":[{"affected":["<= 2.11.9"],"fixed":["2.11.10"],"id":"CVE-2026-5095"}]},
+"theme/page-builder-framework":{"name":"Page Builder Framework","vulns":[{"affected":["< 2.11.10","<= 2.11.9"],"by_source":{"cvelistV5-inferred":["<= 2.11.9"],"wordfence":["<= 2.11.9"],"wpvulnerability":["< 2.11.10"]},"fixed":["2.11.10"],"id":"CVE-2026-5095"}]},
 "theme/pagelines":{"name":"Pagelines","vulns":[{"affected":["< 1.4.6"],"fixed":["1.4.6"],"id":"2b24693f-6b69-4dfb-a18c-e929db09d020","published":"2015-01-20"},{"affected":["< 1.4.6"],"id":"WPV-5fa7b8f1394d98aaba46518a658d5e6025de5bb8b33117bbb420e6ed0ece45de","published":"2015-01-22"},{"affected":["< 1.4.7"],"closed":true,"id":"WPV-c52271ac1cc98fe3881730910d11aec8eb50be8428758bf22e9103282524f26d","published":"2015-01-22"}]},
 "theme/palatio":{"name":"Palatio — Luxury Hotel & Resort WordPress Theme","vulns":[{"affected":["<= 1.6"],"id":"CVE-2025-58931","unfixed":true}]},
 "theme/palladio":{"name":"Palladio | Interior Design & Architecture WordPress Theme","vulns":[{"affected":["<= 1.1.10"],"id":"CVE-2025-49368","unfixed":true}]},
