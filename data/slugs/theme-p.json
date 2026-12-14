@@ -106,6 +106,7 @@
 "theme/printo":{"name":"Printo","vulns":[{"affected":["<= 1.11"],"id":"CVE-2025-69159","unfixed":true}]},
 "theme/printy":{"name":"Printy","vulns":[{"affected":["<= 1.8"],"id":"CVE-2026-28035","unfixed":true},{"affected":["<= 1.13.0"],"id":"CVE-2026-54858","unfixed":true}]},
 "theme/prisma":{"name":"Prisma - Digital Startup & App WordPress Theme + AI","vulns":[{"affected":["<= 1.10"],"id":"CVE-2025-58932","unfixed":true}]},
+"theme/pro":{"name":"Pro","vulns":[{"affected":["<= 6.9.3"],"fixed":["11.0.0"],"id":"CVE-2026-77796"}]},
 "theme/prodent":{"name":"ProDent | Dental Clinic & Doctor WordPress Theme + Elementor + RTL","vulns":[{"affected":["<= 1.5.9"],"id":"CVE-2025-26592","unfixed":true}]},
 "theme/progress":{"name":"progress","vulns":[{"affected":["<= 1.2"],"id":"CVE-2026-28034","unfixed":true}]},
 "theme/proguards":{"name":"ProGuards | Safety & Security Site Template","vulns":[{"affected":["< 2.16","< 2.19.0"],"by_source":{"wordfence":["< 2.19.0"],"wpvulnerability":["< 2.16"]},"fixed":["2.19.0"],"id":"CVE-2025-26592"}]},
