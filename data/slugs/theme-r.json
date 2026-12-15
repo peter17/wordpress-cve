@@ -37,7 +37,7 @@
 "theme/reina":{"name":"Reina","vulns":[{"affected":["< 2.2","<= 2.1"],"by_source":{"cvelistV5":["<= 2.1"],"wordfence":["<= 2.1"],"wpvulnerability":["< 2.2"]},"fixed":["2.2"],"id":"CVE-2026-40735"}]},
 "theme/reisen":{"name":"Reisen","vulns":[{"affected":["<= 1.4.1"],"id":"CVE-2025-69111","unfixed":true}]},
 "theme/remons":{"name":"Remons - Car Rental Elementor Template Kit","vulns":[{"affected":["< 1.3.5","<= 1.3.4"],"by_source":{"wordfence":["<= 1.3.4"],"wpvulnerability":["< 1.3.5"]},"fixed":["1.3.5"],"id":"CVE-2025-69090"}]},
-"theme/renden":{"name":"Renden","vulns":[{"affected":["<= 1.8.1","<= 1.9.0"],"by_source":{"cvelistV5-inferred":["<= 1.8.1"],"wordfence":["<= 1.9.0"],"wpvulnerability":["<= 1.8.1"]},"id":"CVE-2025-12117","unfixed":true}]},
+"theme/renden":{"name":"Renden","vulns":[{"affected":["<= 1.8.1","<= 1.9.1"],"by_source":{"cvelistV5-inferred":["<= 1.8.1"],"wordfence":["<= 1.9.1"],"wpvulnerability":["<= 1.8.1"]},"id":"CVE-2025-12117","unfixed":true}]},
 "theme/renewal":{"name":"Renewal | Plastic Surgery Clinic WordPress Theme","vulns":[{"affected":["<= 1.2.2"],"id":"CVE-2025-60064","unfixed":true}]},
 "theme/rentic":{"name":"Rentic - Car Rental & Dealership WordPress Theme","vulns":[{"affected":["<= 1.1"],"id":"CVE-2025-53442","unfixed":true}]},
 "theme/repagent":{"name":"repagent","vulns":[{"affected":["< 100"],"by_source":{"wordfence":["*"],"wpvulnerability":["< 100"]},"closed":true,"id":"d557ccb4-99c3-4286-91cd-87576a95f179","published":"2013-12-19","unfixed":true}]},

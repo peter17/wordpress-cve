@@ -149,6 +149,6 @@
 "theme/bw-giftxtore":{"name":"GiftXtore - Luxury Jewelry & Gift Store Elementor WooCommerce WordPress Theme","vulns":[{"affected":["< 1.7.7","<= 1.7.5"],"by_source":{"wordfence":["<= 1.7.5"],"wpvulnerability":["< 1.7.7"]},"fixed":["1.7.6"],"id":"CVE-2025-28888"}]},
 "theme/bw-petito":{"name":"Petito - Animals and Pets Store WooCommerce Theme","vulns":[{"affected":["< 1.6.6","<= 1.6.4"],"by_source":{"wordfence":["<= 1.6.4"],"wpvulnerability":["< 1.6.6"]},"fixed":["1.6.5"],"id":"CVE-2025-27362"}]},
 "theme/bw-printxtore":{"name":"PrintXtore – Printing Services & Design Online WordPress WooCommerce Theme","vulns":[{"affected":["< 1.7.7","< 1.7.8"],"by_source":{"wordfence":["< 1.7.7"],"wpvulnerability":["< 1.7.8"]},"fixed":["1.7.7"],"id":"CVE-2025-28946"}]},
-"theme/bw-zagg":{"name":"Zagg - Electronics & Accessories WooCommerce WordPress Theme","vulns":[{"affected":["<= 1.4.1"],"closed":true,"id":"CVE-2025-4200","unfixed":true}]},
+"theme/bw-zagg":{"name":"Zagg - Electronics & Accessories WooCommerce WordPress Theme","vulns":[{"affected":["< 1.8.4","<= 1.4.1"],"by_source":{"wordfence":["< 1.8.4"],"wpvulnerability":["<= 1.4.1"]},"closed":true,"fixed":["1.8.4"],"id":"CVE-2025-4200","unfixed":true}]},
 "theme/bw-zenny":{"name":"Zenny - Jewelry, Watches & Glasses Elementor WooCommerce WordPress Theme","vulns":[{"affected":["<= 1.7.5","<= 1.7.6"],"by_source":{"wordfence":["<= 1.7.5"],"wpvulnerability":["<= 1.7.6"]},"id":"CVE-2025-24769","unfixed":true}]}
 }

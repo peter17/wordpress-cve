@@ -1,5 +1,5 @@
 {
-"theme/kadence":{"name":"Kadence","vulns":[{"affected":["< 1.6.0.1","<= 1.6.0"],"by_source":{"wordfence":["<= 1.6.0"],"wpvulnerability":["< 1.6.0.1"]},"fixed":["1.6.0.1"],"id":"CVE-2026-131788"}]},
+"theme/kadence":{"name":"Kadence","vulns":[{"affected":["< 1.6.0.1","<= 1.6.0"],"by_source":{"wordfence":["<= 1.6.0"],"wpvulnerability":["< 1.6.0.1"]},"fixed":["1.6.0.1"],"id":"CVE-2026-131788"},{"affected":["< 1.6.0.2"],"fixed":["1.6.0.2"],"id":"CVE-2026-144011"}]},
 "theme/kaffen":{"name":"Kaffen - Restaurant & Cafe WordPress Theme","vulns":[{"affected":["< 1.2.6","<= 1.2.5"],"by_source":{"wordfence":["<= 1.2.5"],"wpvulnerability":["< 1.2.6"]},"fixed":["1.2.6"],"id":"CVE-2025-48290"}]},
 "theme/kahuna":{"name":"Kahuna","vulns":[{"affected":["<= 1.7.0"],"fixed":["1.7.0.1"],"id":"CVE-2024-43994","unfixed":true}]},
 "theme/kale":{"name":"Kale","vulns":[{"affected":["< 2.9.1","<= 2.9"],"by_source":{"wordfence":["<= 2.9"],"wpvulnerability":["< 2.9.1"]},"fixed":["2.9.1"],"id":"CVE-2026-133524"}]},
@@ -29,7 +29,7 @@
 "theme/kiddo":{"name":"Kiddo","vulns":[{"affected":["< 1.1"],"id":"WPV-22f14ef58d1a65bf96c4db2993abb3d98b5fe18c53d7d8b526f4db387cd406c5","published":"2014-02-05"},{"affected":["< 100"],"id":"WPV-f64f03d1648335b7069822ee013c41c7acf062034b0eaa1fa7af0a43583c96e8","published":"2014-08-01","unfixed":true},{"affected":["< 100"],"by_source":{"wordfence":["*"],"wpvulnerability":["< 100"]},"closed":true,"id":"d9450e6b-df5e-4265-a3df-08cb10eb8dc0","published":"2014-02-09","unfixed":true}]},
 "theme/kiddy":{"name":"Kiddy - Children WordPress theme","vulns":[{"affected":["< 2.0.9","<= 2.0.8"],"by_source":{"wordfence":["<= 2.0.8"],"wpvulnerability":["< 2.0.9"]},"fixed":["2.0.9"],"id":"CVE-2026-32505"}]},
 "theme/kids-gift-shop":{"name":"Kids Gift Shop","vulns":[{"affected":["< 0.5.5","<= 0.5.4"],"by_source":{"cvelistV5":["<= 0.5.4"],"wordfence":["<= 0.5.4"],"wpvulnerability":["< 0.5.5"]},"fixed":["0.5.5"],"id":"CVE-2026-40748"}]},
-"theme/kids-online-store":{"name":"Kids Online Store","vulns":[{"affected":["< 0.9.0","<= 0.8.9"],"by_source":{"cvelistV5":["<= 0.8.9"],"wordfence":["<= 0.8.9"],"wpvulnerability":["< 0.9.0"]},"fixed":["0.9.0"],"id":"CVE-2026-40750"}]},
+"theme/kids-online-store":{"name":"Kids Online Store","vulns":[{"affected":["<= 1.0.0"],"id":"CVE-2026-110006","unfixed":true},{"affected":["< 0.9.0","<= 0.8.9"],"by_source":{"cvelistV5":["<= 0.8.9"],"wordfence":["<= 0.8.9"],"wpvulnerability":["< 0.9.0"]},"fixed":["0.9.0"],"id":"CVE-2026-40750"}]},
 "theme/kids-world":{"name":"Kids Heaven - Children Education WordPress Theme","vulns":[{"affected":["<= 3.2"],"id":"CVE-2025-67619","unfixed":true}]},
 "theme/kidscare":{"name":"Kids Care | Children & Child Care WordPress Theme","vulns":[{"affected":["<= 3.2.4"],"id":"CVE-2026-42704","unfixed":true}]},
 "theme/kidslife":{"name":"Kids Life | Children School WordPress","vulns":[{"affected":["<= 5.2"],"id":"CVE-2026-27402","unfixed":true}]},

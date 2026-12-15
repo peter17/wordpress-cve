@@ -6,7 +6,7 @@
 "plugin/zajax-ajax-navigation":{"name":"Zajax – Ajax Navigation","vulns":[{"affected":["<= 0.4"],"closed":true,"id":"CVE-2024-53719","unfixed":true}]},
 "plugin/zalo-live-chat":{"name":"Zalo Live Chat","vulns":[{"affected":["<= 1.1.0"],"closed":true,"id":"CVE-2025-26542","unfixed":true}]},
 "plugin/zalo-official-live-chat":{"name":"Zalo Official Live Chat","vulns":[{"affected":["<= 1.0.0"],"closed":true,"id":"CVE-2025-46498","unfixed":true}]},
-"plugin/zalomeni":{"name":"Zalomení","vulns":[{"affected":["< 2.0.0","<= 1.5"],"by_source":{"wordfence":["< 2.0.0"],"wpvulnerability":["<= 1.5"]},"fixed":["2.0.0"],"id":"CVE-2024-12872","unfixed":true}]},
+"plugin/zalomeni":{"name":"Zalomení","vulns":[{"affected":["< 2.0.0"],"fixed":["2.0.0"],"id":"CVE-2024-12872"}]},
 "plugin/zapier":{"name":"Zapier for WordPress","vulns":[{"affected":["< 1.5.2","<= 1.5.1"],"by_source":{"cvelistV5-inferred":["<= 1.5.1"],"wordfence":["<= 1.5.1"],"wpvulnerability":["< 1.5.2"]},"fixed":["1.5.2"],"id":"CVE-2024-13411"},{"affected":["< 1.5.3","<= 1.5.2"],"by_source":{"cvelistV5":["<= 1.5.2"],"wordfence":["<= 1.5.2"],"wpvulnerability":["< 1.5.3"]},"fixed":["1.5.3"],"id":"CVE-2025-50010"}]},
 "plugin/zara-4":{"name":"Zara 4 Image Compression","vulns":[{"affected":["<= 1.2.17.2"],"id":"CVE-2025-49969","unfixed":true}]},
 "plugin/zarinpal-paid-downloads":{"name":"Zarinpal Paid Download","vulns":[{"affected":["<= 2.3"],"closed":true,"id":"CVE-2024-13543","unfixed":true},{"affected":["<= 2.3"],"closed":true,"id":"CVE-2024-13544","unfixed":true},{"affected":["<= 2.3"],"closed":true,"id":"CVE-2025-22766","unfixed":true}]},
