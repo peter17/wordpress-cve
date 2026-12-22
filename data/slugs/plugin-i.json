@@ -163,7 +163,7 @@
 "plugin/images-optimizer":{"name":"Plugin A/B Image Optimizer","vulns":[{"affected":["<= 3.3"],"closed":true,"id":"CVE-2025-25163","unfixed":true}]},
 "plugin/images-to-webp":{"name":"Images to WebP","vulns":[{"affected":["< 1.9"],"fixed":["1.9"],"id":"CVE-2021-24641"},{"affected":["< 1.9","<= 1.8"],"by_source":{"wordfence":["<= 1.8"],"wpvulnerability":["< 1.9"]},"fixed":["1.9"],"id":"CVE-2021-24644"}]},
 "plugin/imageseo":{"name":"Image SEO – AI-Driven Image SEO Optimizer","vulns":[{"affected":["< 2.0.8","<= 2.0.7"],"by_source":{"wordfence":["<= 2.0.7"],"wpvulnerability":["< 2.0.8"]},"fixed":["2.0.8"],"id":"CVE-2022-4548"},{"affected":["< 3.1.2","<= 3.1.1"],"by_source":{"cvelistV5-inferred":["<= 3.1.1"],"wordfence":["<= 3.1.1"],"wpvulnerability":["< 3.1.2"]},"fixed":["3.1.2"],"id":"CVE-2024-6571"}]},
-"plugin/imagify":{"name":"Imagify","vulns":[{"affected":["< 2.3.5","<= 2.3.4"],"by_source":{"cvelistV5":["<= 2.3.4"],"wordfence":["<= 2.3.4"],"wpvulnerability":["< 2.3.5"]},"fixed":["2.3.5"],"id":"CVE-2026-125834"}]},
+"plugin/imagify":{"name":"Imagify","vulns":[{"affected":["< 2.3.5","<= 2.3.4"],"by_source":{"cvelistV5":["<= 2.3.4"],"wordfence":["<= 2.3.4"],"wpvulnerability":["< 2.3.5"]},"fixed":["2.3.5"],"id":"CVE-2026-125834"},{"affected":["< 2.3.6"],"id":"CVE-2026-152320"}]},
 "plugin/imaq-core":{"name":"IMAQ CORE","vulns":[{"affected":["<= 1.2.1"],"closed":true,"id":"CVE-2025-13363","unfixed":true}]},
 "plugin/imbachat-widget":{"name":"ImbaChat","vulns":[{"affected":["<= 3.1.4"],"closed":true,"id":"CVE-2024-52502","unfixed":true}]},
 "plugin/imdb-info-box":{"name":"IMDB Info Box","vulns":[{"affected":["<= 2.0"],"closed":true,"id":"CVE-2022-1294","unfixed":true}]},
