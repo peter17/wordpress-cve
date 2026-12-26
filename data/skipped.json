@@ -1349,6 +1349,7 @@
 {"assigner":"Patchstack","candidates":[],"cve":"CVE-2026-152337","products":["Booknetic"],"reason":"slug not determined"},
 {"assigner":"Patchstack","candidates":[],"cve":"CVE-2026-152338","products":["Booknetic"],"reason":"slug not determined"},
 {"assigner":"Patchstack","candidates":[],"cve":"CVE-2026-152407","products":["XStore"],"reason":"slug not determined"},
+{"assigner":"Patchstack","candidates":[],"cve":"CVE-2026-152587","products":["Ultimate Membership Pro"],"reason":"slug not determined"},
 {"assigner":"Patchstack","candidates":[],"cve":"CVE-2026-22324","products":["Melania"],"reason":"slug not determined"},
 {"assigner":"Patchstack","candidates":[],"cve":"CVE-2026-22336","products":["Directorist Booking"],"reason":"slug not determined"},
 {"assigner":"Patchstack","candidates":[],"cve":"CVE-2026-22337","products":["Directorist Social Login"],"reason":"slug not determined"},
