@@ -146,7 +146,7 @@
 "plugin/paypal-donation-shortcode":{"name":"Paypal Donation Shortcode","vulns":[{"affected":["<= 0.1"],"closed":true,"id":"CVE-2025-11859","unfixed":true}]},
 "plugin/paypal-donations":{"name":"Donations via PayPal","vulns":[{"affected":["< 1.9.9","<= 1.9.8"],"by_source":{"wordfence":["<= 1.9.8"],"wpvulnerability":["< 1.9.9"]},"fixed":["1.9.9"],"id":"CVE-2022-3822"}]},
 "plugin/paypal-express-checkout":{"name":"PayPal Express Checkout","vulns":[{"affected":["<= 2.1.2"],"closed":true,"id":"CVE-2025-46499","unfixed":true}]},
-"plugin/paypal-for-woocommerce":{"name":"PayPal for WooCommerce","vulns":[{"affected":["<= 4.6.18"],"id":"CVE-2026-152413"}]},
+"plugin/paypal-for-woocommerce":{"name":"PayPal for WooCommerce","vulns":[{"affected":["<= 4.6.18"],"id":"CVE-2026-152413","unfixed":true}]},
 "plugin/paypal-forms":{"name":"PayPal Forms","vulns":[{"affected":["<= 1.0.3"],"closed":true,"id":"CVE-2023-53598","unfixed":true},{"affected":["<= 1.0.3"],"closed":true,"id":"CVE-2025-10309","unfixed":true}]},
 "plugin/paypal-gift-certificate":{"name":"Easy PayPal Gift Certificate","vulns":[{"affected":["<= 1.2.3"],"closed":true,"id":"CVE-2024-9592","unfixed":true}]},
 "plugin/paypal-pay-buy-donation-and-cart-buttons-shortcode":{"name":"PayPal Pay Now, Buy Now, Donation and Cart Buttons Shortcode","vulns":[{"affected":["<= 1.7"],"closed":true,"id":"CVE-2024-3065","unfixed":true},{"affected":["<= 1.7"],"closed":true,"id":"CVE-2024-5447","unfixed":true},{"affected":["<= 1.7"],"closed":true,"id":"CVE-2024-5448","unfixed":true}]},
