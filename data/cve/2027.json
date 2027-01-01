@@ -1,0 +1,8 @@
+{
+"CVE-2027-26665":{"packages":[{"affected":["< 1.1.1"],"slug":"stepped-content","type":"plugin"}],"published":"2027-01-01","sources":["cvelistV5:Patchstack"],"title":"WordPress Stepped Content – Seamlessly organize your information into interactive steps plugin < 1.1.1 - Cross Site Scripting (XSS) vulnerability","updated":"2027-01-01"},
+"CVE-2027-26666":{"packages":[{"affected":["< 1.0.40"],"slug":"sastra-essential-addons-for-elementor","type":"plugin"}],"published":"2027-01-01","sources":["cvelistV5:Patchstack"],"title":"WordPress Sastra Essential Addons for Elementor plugin < 1.0.40 - Content Injection vulnerability","updated":"2027-01-01"},
+"CVE-2027-26667":{"packages":[{"affected":["< 8.13.3"],"slug":"directorist","type":"plugin"}],"published":"2027-01-01","sources":["cvelistV5:Patchstack"],"title":"WordPress Directorist plugin < 8.13.3 - Content Injection vulnerability","updated":"2027-01-01"},
+"CVE-2027-26668":{"packages":[{"affected":["< 2.11.5"],"slug":"designsetgo","type":"plugin"}],"published":"2027-01-01","sources":["cvelistV5:Patchstack"],"title":"WordPress DesignSetGo plugin < 2.11.5 - Content Injection vulnerability","updated":"2027-01-01"},
+"CVE-2027-26669":{"packages":[{"affected":["< 1.2.28"],"slug":"creatorlms","type":"plugin"}],"published":"2027-01-01","sources":["cvelistV5:Patchstack"],"title":"WordPress Creator LMS plugin < 1.2.28 - Broken Access Control vulnerability","updated":"2027-01-01"},
+"CVE-2027-26671":{"packages":[{"affected":["< 1.0.40"],"slug":"sastra-essential-addons-for-elementor","type":"plugin"}],"published":"2027-01-01","sources":["cvelistV5:Patchstack"],"title":"WordPress Sastra Essential Addons for Elementor plugin < 1.0.40 - Cross Site Scripting (XSS) vulnerability","updated":"2027-01-01"}
+}
