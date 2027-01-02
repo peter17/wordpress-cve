@@ -6192,6 +6192,7 @@
 {"assigner":"WPScan","candidates":[],"cve":"CVE-2026-132048","products":["WP Meta SEO"],"reason":"slug not determined"},
 {"assigner":"WPScan","candidates":[],"cve":"CVE-2026-132050","products":["WCFM"],"reason":"slug not determined"},
 {"assigner":"WPScan","candidates":[],"cve":"CVE-2026-132051","products":["WCFM"],"reason":"slug not determined"},
+{"assigner":"WPScan","candidates":[],"cve":"CVE-2026-132052","products":["WCFM"],"reason":"slug not determined"},
 {"assigner":"WPScan","candidates":[],"cve":"CVE-2026-132053","products":["WCFM"],"reason":"slug not determined"},
 {"assigner":"WPScan","candidates":[],"cve":"CVE-2026-132054","products":["Shortcodes Ultimate"],"reason":"slug not determined"},
 {"assigner":"WPScan","candidates":[],"cve":"CVE-2026-132055","products":["Shortcodes Ultimate"],"reason":"slug not determined"},

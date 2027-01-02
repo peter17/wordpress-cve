@@ -93,7 +93,7 @@
 "theme/mitech":{"name":"Mitech - Technology IT Solutions & Services WordPress Theme","vulns":[{"affected":["<= 2.3.4"],"id":"CVE-2025-22708","unfixed":true}]},
 "theme/miti":{"name":"Miti - Elementor Fashion WooCommerce Theme","vulns":[{"affected":["< 1.5.3"],"fixed":["1.5.3"],"id":"CVE-2026-25350"}]},
 "theme/mixtape":{"name":"Mixtape","vulns":[{"affected":["<= 2.1"],"closed":true,"id":"CVE-2026-25457","unfixed":true}]},
-"theme/mobile-repair-zone":{"name":"Mobile Repair Zone","vulns":[{"affected":["<= 2.5.8"],"id":"CVE-2026-111742","unfixed":true}]},
+"theme/mobile-repair-zone":{"name":"Mobile Repair Zone","vulns":[{"affected":["<= 2.5.10","<= 2.5.8"],"by_source":{"cvelistV5-inferred":["<= 2.5.8"],"wordfence":["<= 2.5.8"],"wpvulnerability":["<= 2.5.10"]},"id":"CVE-2026-111742","unfixed":true}]},
 "theme/mocho-blog":{"name":"Mocho Blog","vulns":[{"affected":["<= 1.0.4"],"closed":true,"id":"CVE-2023-27412","unfixed":true}]},
 "theme/modern":{"name":"Modern","vulns":[{"affected":["< 1.4.2","<= 1.4.1"],"by_source":{"wordfence":["<= 1.4.1"],"wpvulnerability":["< 1.4.2"]},"fixed":["1.4.2"],"id":"CVE-2015-9503"},{"affected":["< 1.4.2"],"id":"WPV-59459f056dc33743d07f6826b452c4752b57b4966678a92fde86ca31c610b095","published":"2015-05-12"}]},
 "theme/modernee":{"name":"Modernee","vulns":[{"affected":["<= 1.6.0"],"id":"CVE-2025-69105","unfixed":true}]},
